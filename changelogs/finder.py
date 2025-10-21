@@ -230,16 +230,6 @@ def find_changelogs(session, name, candidates):
                              "{name}, ""aborting".format(name=name, url=url))
                 continue
             urls.append(url)
-
-    if not urls:
-        # at this point we failed to fetch a changelog from plain files. we might find one on the
-        # github release page.
-        logger.debug("No plain changelog urls found, trying release page")
-        for repo in repos:
-            # make sure the link to the release page contains the project name
-            if contains_project_name(name, repo):
-                for url in find_release_page(session, repo):
-                    urls.append(url)
     return set(urls), repos
 
 
