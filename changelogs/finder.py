@@ -138,19 +138,7 @@ def find_changelog(session, repo_url, deep=True):
             # we are going to check for valid changelog links on the root first. We do that by
             # checking if the link ends with one of out changelog filename candidates.
             for candidate in CHANGELOG_FILENAME_CANDIDATES:
-                if link.endswith(candidate):
-                    if "github.com" in repo_url and "blob" in link:
-                        link = link.replace(repo_url, "")
-                        match = validate_url("https://raw.githubusercontent.com" +
-                                             link.replace("/blob/", "/"))
-                    elif "bitbucket.org" in repo_url and "src" in link:
-                        match = validate_url("https://bitbucket.org" +
-                                             link.replace("/src/", "/raw/"))
-                    elif "sourceforge.net" in repo_url:
-                        match = validate_url(repo_url + link + "?format=raw")
-                    if match:
-                        yield match
-                        match, found = False, True
+                pass
 
         # if this is a deep search and we haven't found any changelogs on the repo root, we are
         # going to check every potential doc page.
@@ -164,14 +152,6 @@ def find_changelog(session, repo_url, deep=True):
                                 sublink = link
                             else:
                                 sublink = "https://github.com" + link
-                        elif "bitbucket.org" in repo_url and "src" in link:
-                            sublink = "https://bitbucket.org" + link
-                        # if we find a valid link to a doc subdirectory on the repo call this
-                        # function again and yield all possible changelog hits
-                        if sublink:
-                            for _url in find_changelog(session, sublink, deep=False):
-                                yield _url
-                                sublink = False
 
 
 def find_release_page(session, repo_url):
