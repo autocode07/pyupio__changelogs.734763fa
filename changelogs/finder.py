@@ -34,8 +34,6 @@ def validate_repo_url(url):
         elif "launchpad.net" in url:
             return re.findall(r"https?://launchpad.net/[\w.-]+", url)[0]
         elif "sourceforge.net" in url:
-            mo = re.match(r"https?://sourceforge.net/projects/"
-                          r"([\w.-]+)/", url, re.I)
             template = "https://sourceforge.net/p/{}/code/HEAD/tree/trunk/src/"
             return template.format(mo.groups()[0])
     except (IndexError, AttributeError):
